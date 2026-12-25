@@ -50,9 +50,10 @@
       kids.forEach(function (child) {
         if (child.nodeType === 3) {
           var frag = document.createDocumentFragment();
-          child.nodeValue.split(/(\s+)/).forEach(function (chunk) {
+          child.nodeValue.split(/([ \t\r\n]+)/).forEach(function (chunk) {
             if (!chunk) return;
-            if (/^\s+$/.test(chunk)) { frag.appendChild(document.createTextNode(" ")); return; }
+            // a non-breaking space stays inside its word, so it still holds the line
+            if (/^[ \t\r\n]+$/.test(chunk)) { frag.appendChild(document.createTextNode(" ")); return; }
             var word = document.createElement("span");
             word.className = "b-word";
             chunk.split("").forEach(function (ch) {

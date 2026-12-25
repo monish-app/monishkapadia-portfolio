@@ -27,6 +27,10 @@ const write = (rel, html) => {
   console.log("  ·", rel);
 };
 
+/* "Brand - Campaign". The non-breaking space keeps the hyphen on the
+   brand's line, so a wrapped title never starts with it. */
+const title = (p) => `${esc(p.brand)}&nbsp;- ${esc(p.campaign)}`;
+
 /* depth 0 = site root, 1 = /about/, 2 = /work/<slug>/ */
 const up = (depth) => "../".repeat(depth);
 
@@ -186,7 +190,8 @@ function place(item) {
     item.row != null ? `--row:${item.row}` : "",
     item.span != null ? `--span:${item.span}` : "",
     item.drop != null ? `--drop:${item.drop}` : "",
-    item.w != null ? `--w:${item.w}` : ""
+    item.w != null ? `--w:${item.w}` : "",
+    item.wPhone != null ? `--w-phone:${item.wPhone}` : ""
   ].filter(Boolean);
   return v.length ? ` style="${v.join(";")}"` : "";
 }
@@ -205,6 +210,7 @@ function renderOne(depth) {
     }
     const poster = media(depth, item.src, ".jpg");
     const st = place(item);
+    const fig = `fig${item.tall ? " fig--tall" : ""}`;
     if (item.t === "film") {
       const src = media(depth, item.src, ".mp4");
       return `<figure class="stage film"${st}>
@@ -221,12 +227,12 @@ function renderOne(depth) {
       const btn = item.sound
         ? `<button class="snd" type="button" data-snd aria-pressed="false" aria-label="Turn sound on"><i aria-hidden="true">&#9834;</i><span>Sound on</span></button>`
         : "";
-      return `<figure class="fig"${st}>
+      return `<figure class="${fig}"${st}>
   <div class="stage${item.sound ? " stage--snd" : ""}"><video data-loop${flags} src="${src}" poster="${poster}" muted loop playsinline preload="metadata"></video>${btn}</div>
   ${item.cap ? `<figcaption>${esc(item.cap)}</figcaption>` : ""}
 </figure>`;
     }
-    return `<figure class="fig"${st}>
+    return `<figure class="${fig}"${st}>
   <div class="stage"><img src="${poster}" alt="${esc(item.cap || "")}" loading="lazy" decoding="async"></div>
   ${item.cap ? `<figcaption>${esc(item.cap)}</figcaption>` : ""}
 </figure>`;
@@ -250,12 +256,14 @@ function home() {
   <div class="card__stage">
     <span class="card__idx">${String(i + 1).padStart(2, "0")}</span>
     <video data-loop src="${asset(d, p.tile.video)}" poster="${asset(d, p.tile.poster)}" muted loop playsinline preload="none"></video>
-    ${badges(d, p.badges, "badges--tile")}
   </div>
   <div class="card__body">
-    <h3 class="card__name">${esc(p.brand)} - ${esc(p.campaign)}</h3>
-    <p class="card__q">${esc(p.question)}</p>
-    <p class="label">${esc(p.kind)} &middot; ${esc(p.year)}</p>
+    <div class="card__text">
+      <h3 class="card__name">${title(p)}</h3>
+      <p class="card__q">${esc(p.question)}</p>
+      <p class="label">${esc(p.kind)} &middot; ${esc(p.year)}</p>
+    </div>
+    ${badges(d, p.badges, "badges--tile")}
   </div>
 </a>`
     )
@@ -327,7 +335,7 @@ ${top(d, "work")}
   <div class="case-head__eyebrow">
     <span class="label">${esc(p.kind)}</span><span class="label">${esc(p.year)}</span>
   </div>
-  <h1 class="d case-head__name" data-anim>${esc(p.brand)} - ${esc(p.campaign)}</h1>
+  <h1 class="d case-head__name" data-anim>${title(p)}</h1>
   <p class="case-head__q">${esc(p.question)}</p>
 </section>
 
@@ -349,7 +357,7 @@ ${sections}
 <div class="wrap">
   <a class="next" href="../${next.slug}/index.html">
     <span class="label">Next project</span>
-    <p class="d next__name">${esc(next.brand)} - ${esc(next.campaign)}</p>
+    <p class="d next__name">${title(next)}</p>
     <p class="next__q">${esc(next.question)}</p>
   </a>
 </div>

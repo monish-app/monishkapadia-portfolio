@@ -136,13 +136,13 @@ export const projects = [
              where the device actually sits inside each mockup, so every phone
              across both plates renders at the same size. */
           row([
-            loop("hinge/03-micrositemockup", "The disappearing microsite", { w: "48%", auto: true }),
-            loop("hinge/05-in-app-countdown-mp4", "In-app countdown", { w: "29.8%", auto: true }),
-            img("hinge/15phone-message", "Text message received from ex", { w: "11.8%" })
+            loop("hinge/03-micrositemockup", "The disappearing microsite", { w: "48%", wPhone: "100%", auto: true }),
+            loop("hinge/05-in-app-countdown-mp4", "In-app countdown", { w: "29.8%", wPhone: "50%", tall: true, auto: true }),
+            img("hinge/15phone-message", "Text message received from ex", { w: "11.8%", wPhone: "43%" })
           ], { plate: true, spread: true }),
           row([
-            img("hinge/18text-notifications", "Notifications", { w: "45.4%" }),
-            img("hinge/16press-mockups", "Press", { w: "50.6%" })
+            img("hinge/18text-notifications", "Notifications", { w: "45.4%", wPhone: "100%" }),
+            img("hinge/16press-mockups", "Press", { w: "50.6%", wPhone: "100%" })
           ], { plate: true })
         ]
       },

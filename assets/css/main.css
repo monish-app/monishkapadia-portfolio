@@ -251,16 +251,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* About: one mark per award group */
 .badges--about { --bh: 34px; display: inline-flex; }
 
-/* On a card, sitting quietly over the media */
-.badges--tile {
-  position: absolute; right: .9rem; bottom: .9rem; z-index: 2;
-  --bh: 56px; gap: 1.3rem; padding: .85rem 1.15rem;
-  background: rgba(5,5,5,.74); backdrop-filter: blur(12px) saturate(150%);
-  border-radius: 4px;
-}
-.badges--tile .b-light { display: none !important; }
-.badges--tile .b-dark { display: block !important; }
-@media (max-width: 560px) { .badges--tile { --bh: 36px; gap: .85rem; padding: .6rem .8rem; } }
+/* On a card, beside the title and clear of the media */
+.badges--tile { --bh: 44px; gap: 1.2rem; flex-wrap: nowrap; flex-shrink: 0; }
+@media (max-width: 560px) { .badges--tile { --bh: 36px; gap: 1.1rem; } }
 
 /* ============================================================
    Work index — generous, uncluttered
@@ -292,7 +285,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   position: absolute; top: .85rem; left: 1rem; z-index: 2;
   font-size: .6rem; font-weight: 500; letter-spacing: .18em; color: #fff; mix-blend-mode: difference;
 }
-.card__body { padding-top: 1.6rem; display: grid; gap: .85rem; }
+.card__body { padding-top: 1.6rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1.2rem 1.6rem; }
+.card__text { display: grid; gap: .85rem; min-width: 0; }
+@media (max-width: 560px) { .card__body { flex-direction: column; } }
 .card__name { font-size: clamp(1.05rem, 1.85vw, 1.5rem); font-weight: 900; text-transform: uppercase; letter-spacing: -.025em; line-height: 1.05; text-wrap: balance; transition: opacity .5s var(--ease); }
 .card:hover .card__name { opacity: .62; }
 .card__q {
@@ -383,11 +378,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .media-row--plate figcaption { color: #6B6B73; }
 @media (max-width: 780px) {
   .media-row--plate { padding: 1rem; gap: 1rem; }
-  .media-row--plate > figure { --w-sm: auto; width: auto; flex: 1 1 40%; }
 }
 @media (max-width: 780px) {
   .block figure { width: var(--w-sm, var(--w, 100%)); }
-  .media-row > figure { --w-sm: 46%; }
+  .media-row > figure { --w-sm: var(--w-phone, 46%); }
+  /* Mockups with a lot of air around the device can crop to phone shape */
+  .fig--tall .stage video, .fig--tall .stage img { aspect-ratio: 936 / 1890; object-fit: cover; }
   .block > .media > figure { --w-sm: 70%; }
 }
 
@@ -407,6 +403,10 @@ figure + figure, .media-grid + .media-grid, figure + .media-grid, .media-grid + 
 figure + .media-row, .media-row + figure, .media-row + .media-row,
 .media-grid + .media-row, .media-row + .media-grid, .collage + .media-row, .media-row + .collage { margin-top: clamp(.9rem, 2vw, 1.6rem); }
 figcaption { font-size: .6rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--fg-mute); padding-top: .7rem; }
+
+/* Side by side, the gap does the spacing. Without this the stacking margin
+   above pushes every item but the first down a step. */
+.media-grid > figure, .media-row > figure { margin-top: 0; }
 
 .media-grid { display: grid; gap: clamp(.9rem, 2vw, 1.6rem); }
 .mg-2 { grid-template-columns: repeat(2, 1fr); }
@@ -432,7 +432,9 @@ figcaption { font-size: .6rem; font-weight: 500; letter-spacing: .18em; text-tra
 /* Click-to-play film */
 .film { position: relative; }
 .film__poster { width: 100%; display: block; }
-.film__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; opacity: 0; transition: opacity .7s var(--ease); }
+/* .film prefix so this height wins over ".stage video". Cover trims the bars
+   baked into letterboxed films, because the poster is already cropped. */
+.film .film__vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; opacity: 0; transition: opacity .7s var(--ease); }
 .film.is-playing .film__vid { opacity: 1; z-index: 2; }
 .film__btn { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: linear-gradient(to top, rgba(0,0,0,.4), rgba(0,0,0,.03)); transition: opacity .7s var(--ease); }
 .film__btn span {
